@@ -8,7 +8,7 @@ clusterHub: true
 image: "/og-default.jpg"
 imageAlt: "AI Kit Guides"
 keywords: ["ai for java developers", "ai coding tools for java", "ai java spring boot", "best ai for java", "cursor vs claude code java"]
-updatedDate: 2026-10-23
+updatedDate: 2026-12-02
 ---
 
 AI-assisted Java development works best when a task has a clear boundary and a result that can be checked. This index organizes the site's Java guides around those decisions. It does not rank agents by an unrecorded benchmark or promise that one tool can safely migrate an application unattended.
@@ -34,6 +34,7 @@ Use this case to learn the verification pattern, then select the guide below tha
 | Upgrading the framework | [Boot 4 migration](/blog/spring-boot-4-migration-ai-agents/) | Dependency, binding, HTTP and persistence behavior |
 | Want the build to fail on a leftover config key | [Migrator gate measurements](/blog/spring-boot-4-2-properties-migrator-silent-gaps/) | A non-zero exit on the key being migrated, not a log line |
 | Redis cache looks empty after an upgrade | [Redis database probe](/blog/spring-boot-4-2-redis-database-silent-fallback/) | The database the connection factory actually uses |
+| Redirects change shape after an upgrade | [4.2 redirect default](/blog/spring-boot-4-2-relative-redirects/) | The raw `Location` header and a test that can fail on it |
 | Working in poorly documented code | [Legacy Java workflow](/blog/using-ai-legacy-java-codebase/) | Caller contracts and characterization tests |
 | Moving checks into automation | [CI gates](/blog/ai-code-ci-gates-archunit-spotless/) | Independent execution on the changed revision |
 

@@ -7,7 +7,7 @@ tags: ["spring boot 4", "configuration properties", "java testing", "ai coding a
 image: "/og-default.jpg"
 imageAlt: "AI Kit Guides"
 keywords: ["spring.properties.migrator.fail", "spring boot 4.2 properties migrator", "spring boot properties migrator on-warning", "spring resources add-mappings renamed", "spring boot 4.2 migration config", "propertysource old key ignored", "spring boot config silent failure"]
-updatedDate: 2026-10-30
+updatedDate: 2026-12-02
 faq:
   - question: "Does spring.properties.migrator.fail exist in Spring Boot 4.1?"
     answer: "It is introduced in the 4.2 line; the 4.2.0-RC1 release notes list it as new. I verified it on 4.2.0-RC1 only. If you are still on 4.1, the migrator reports the same findings but has no property to turn them into a failure, so the exit-code gate described here is not available yet."
@@ -156,7 +156,7 @@ Then remove the migrator. That last step is in the migration guide for a reason,
 
 The wider point is the one that shows up in every Spring Boot 4 investigation: the changes a compiler catches and the changes that only appear as different behaviour at runtime are two different problems. A renamed key is mechanical, and a tool can handle it. A key that is silently no longer read is a behavioural change wearing the same clothes, and no amount of metadata comparison finds it. The [migration overview](/blog/spring-boot-4-migration-ai-agents/) keeps the two lists separate for that reason.
 
-If you are working through this with an agent, the useful instruction is not "fix the warnings". It is "make the process exit non-zero on the key we are migrating, and show me the run where it does" — a request whose result can be checked, rather than a claim that the migration is clean. The [hub page](/blog/ai-for-java-developers/) collects the other verification-first walkthroughs for this stack. A [Redis database case](/blog/spring-boot-4-2-redis-database-silent-fallback/) shows a correctly spelled, correctly bound key that no key-comparison tool can flag: `spring.data.redis.database=5` binds, but the master/replica connection is built for db0 on 4.1.2.
+If you are working through this with an agent, the useful instruction is not "fix the warnings". It is "make the process exit non-zero on the key we are migrating, and show me the run where it does" — a request whose result can be checked, rather than a claim that the migration is clean. The [hub page](/blog/ai-for-java-developers/) collects the other verification-first walkthroughs for this stack. A [Redis database case](/blog/spring-boot-4-2-redis-database-silent-fallback/) shows a correctly spelled, correctly bound key that no key-comparison tool can flag: `spring.data.redis.database=5` binds, but the master/replica connection is built for db0 on 4.1.2. The [redirect default case](/blog/spring-boot-4-2-relative-redirects/) is the other half: the key moved and the default flipped, while the deprecated name still binds on GA.
 
 ## Reproduce it, and what it does not prove
 

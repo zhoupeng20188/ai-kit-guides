@@ -7,7 +7,7 @@ tags: ["spring boot 4", "spring boot migration", "claude code", "ai coding agent
 image: "/og-default.jpg"
 imageAlt: "AI Kit Guides"
 keywords: ["spring boot 4 migration lab", "spring boot 3 to 4 upgrade", "spring boot 4 silent failures", "ai agent spring boot 4", "boot 4 migration checklist"]
-updatedDate: 2026-10-23
+updatedDate: 2026-12-02
 featured: true
 ---
 
@@ -98,6 +98,6 @@ The verification script requires that exact test failure. A compilation error or
 
 Choose the contracts your application needs, preserve a baseline, and run the same meaningful assertions on the target version. These profile runs use independent JVMs and disposable databases; they do not carry one persistent database through a cross-version engine upgrade. Add that path, real database fixtures, JSON contracts, and other integrations when your application requires them.
 
-The [Java guide](/blog/ai-for-java-developers/) organizes the next steps. This lab's value is its inspectable code, observed failures, and bounded claims; passing it does not establish that an arbitrary Boot migration is complete.
+The [Java guide](/blog/ai-for-java-developers/) organizes the next steps. This lab's value is its inspectable code, observed failures, and bounded claims; passing it does not establish that an arbitrary Boot migration is complete. For a smaller but sharper example of the same rule, the [4.2 redirect probe](/blog/spring-boot-4-2-relative-redirects/) shows that a contract assertion made the agent fix a silent default flip, while a status-only smoke test let the same change through with a green build.
 
 **Revision note:** The earlier article described an AI-built migration without a complete retained project. This revision replaces that account with a newly created source package and run evidence. The new record does not validate historical model scores.

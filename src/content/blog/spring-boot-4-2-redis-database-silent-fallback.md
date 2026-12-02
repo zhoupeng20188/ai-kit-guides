@@ -7,7 +7,7 @@ tags: ["spring boot 4", "redis", "configuration properties", "ai coding agents",
 image: "/og-spring-boot-4-2-redis-database.jpg"
 imageAlt: "Spring Boot 4.2 Redis database mismatch: config says db5, connection factory uses db0"
 keywords: ["spring boot 4.2 redis database", "spring.data.redis.database ignored", "masterreplica.nodes database 0", "spring boot 4.2 redis cache empty", "spring.data.redis.url database", "redis CLIENT INFO db", "spring boot 4.1.2 vs 4.2.0-RC2"]
-updatedDate: 2026-11-09
+updatedDate: 2026-12-02
 faq:
   - question: "Does Spring Boot 4.2 GA include the Redis master/replica database fix?"
     answer: "I measured 4.2.0-RC2, published on November 6, 2026. The 4.2 GA had not shipped when I ran the lab. The fix is listed in the RC2 release notes, so it is expected in GA, but re-run the probe against the exact build you deploy before relying on these numbers."
@@ -120,7 +120,7 @@ What that looks like in practice is quieter than "the cache broke". Suppose the 
 
 None of that appears in the application log, because from Boot's point of view nothing went wrong. The property was always 5. Nothing was renamed, removed, or rejected. The only change is that a value which used to be dropped is now passed on.
 
-This is why I think of it as a behaviour change wearing the clothes of a bug fix. A compiler catches a renamed class immediately. This kind of change is only visible as different behaviour at runtime, and the version bump is the trigger. It belongs on the same list as the security, persistence and JSON contracts in a migration plan, not in the "dependency updates" column.
+This is why I think of it as a behaviour change wearing the clothes of a bug fix. A compiler catches a renamed class immediately. This kind of change is only visible as different behaviour at runtime, and the version bump is the trigger. It belongs on the same list as the security, persistence and JSON contracts in a migration plan, not in the "dependency updates" column. The same is true of the [4.2 redirect default](/blog/spring-boot-4-2-relative-redirects/): a header changes shape, tests stay green, and only a runnable assertion makes the difference visible.
 
 ## How I check before an upgrade
 
